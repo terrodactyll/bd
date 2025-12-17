@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 A Special Surprise For You!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F5E6B8;
+            --cream: #FFF8E7;
+            --rose: #E8B4B8;
+            --rose-dark: #C9929A;
+            --midnight: #2C3E50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--gold-light) 50%, var(--rose) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.25;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) { width: 80px; height: 80px; background: var(--rose); top: 10%; left: 10%; }
+        .shape:nth-child(2) { width: 120px; height: 120px; background: var(--gold); top: 60%; right: 15%; animation-delay: -5s; }
+        .shape:nth-child(3) { width: 60px; height: 60px; background: #4ECDC4; top: 30%; right: 25%; animation-delay: -10s; }
+        .shape:nth-child(4) { width: 100px; height: 100px; background: #AA96DA; bottom: 20%; left: 20%; animation-delay: -15s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(30px) rotate(-5deg); }
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* Opening Screen */
+        .opening-screen {
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 40px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-box:hover { transform: scale(1.05); }
+        .gift-box svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.15));
+        }
+
+        .bounce { animation: bounce 2s ease-in-out infinite; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .opening-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--midnight);
+            margin-bottom: 20px;
+        }
+
+        .tap-hint {
+            font-size: 1.1rem;
+            color: var(--rose-dark);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Main Content */
+        .main-content {
+            display: none;
+            text-align: center;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        .main-content.visible {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            animation: revealContent 1.2s ease-out;
+        }
+
+        @keyframes revealContent {
+            0% { opacity: 0; transform: scale(0.8); }
+            60% { transform: scale(1.02); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .birthday-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            color: var(--midnight);
+            margin-bottom: 30px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--rose-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .best-wishes {
+            font-family: 'Quicksand', sans-serif;
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: var(--midnight);
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            color: var(--rose-dark);
+        }
+
+        .action-button {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--rose-dark) 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 60px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .action-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4);
+        }
+
+        .action-button:active { transform: translateY(0); }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 600px) {
+            .gift-box { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        <!-- Opening Screen -->
+        <div class="opening-screen" id="opening">
+            <p class="opening-text">You have a special surprise...</p>
+            
+            <div class="gift-box bounce" onclick="openGift()">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="100" cy="185" rx="70" ry="10" fill="rgba(0,0,0,0.1)"/>
+                    <rect x="30" y="90" width="140" height="90" rx="8" fill="#E74C3C"/>
+                    <rect x="30" y="90" width="140" height="90" rx="8" fill="url(#boxGradient)"/>
+                    <rect x="88" y="90" width="24" height="90" fill="#F1C40F"/>
+                    <rect x="88" y="90" width="24" height="90" fill="url(#ribbonGradient)"/>
+                    <rect x="25" y="70" width="150" height="25" rx="5" fill="#C0392B"/>
+                    <rect x="25" y="70" width="150" height="25" rx="5" fill="url(#lidGradient)"/>
+                    <rect x="88" y="70" width="24" height="25" fill="#D4AC0D"/>
+                    <ellipse cx="80" cy="55" rx="25" ry="18" fill="#F1C40F" transform="rotate(-20, 80, 55)"/>
+                    <ellipse cx="120" cy="55" rx="25" ry="18" fill="#F1C40F" transform="rotate(20, 120, 55)"/>
+                    <ellipse cx="80" cy="55" rx="20" ry="14" fill="#D4AC0D" transform="rotate(-20, 80, 55)"/>
+                    <ellipse cx="120" cy="55" rx="20" ry="14" fill="#D4AC0D" transform="rotate(20, 120, 55)"/>
+                    <circle cx="100" cy="60" r="12" fill="#F1C40F"/>
+                    <circle cx="100" cy="60" r="8" fill="#D4AC0D"/>
+                    <path d="M95 72 Q85 90 75 95" stroke="#F1C40F" stroke-width="8" fill="none" stroke-linecap="round"/>
+                    <path d="M105 72 Q115 90 125 95" stroke="#F1C40F" stroke-width="8" fill="none" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="boxGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#E74C3C"/>
+                            <stop offset="100%" style="stop-color:#C0392B"/>
+                        </linearGradient>
+                        <linearGradient id="ribbonGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#F1C40F"/>
+                            <stop offset="50%" style="stop-color:#F4D03F"/>
+                            <stop offset="100%" style="stop-color:#D4AC0D"/>
+                        </linearGradient>
+                        <linearGradient id="lidGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#E74C3C"/>
+                            <stop offset="100%" style="stop-color:#C0392B"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            
+            <p class="tap-hint">✨ Tap the gift to open ✨</p>
+        </div>
+
+        <!-- Main Birthday Content (Minimal) -->
+        <div class="main-content" id="mainContent">
+            <h1 class="birthday-title">Happy<br>Birthday!</h1>
+            <p class="best-wishes">Selamat Ulang Tahun Mama 🎂 <br>Best Wishes </p>
+            <p class="signature">— Kevin</p>
+            
+            <button class="action-button" onclick="triggerConfetti()">
+                🎊 More Confetti!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiPieces = [];
+        let animationId;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const confettiColors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#95E1D3', '#F38181', '#AA96DA', '#D4AF37', '#E8B4B8'];
+
+        class ConfettiPiece {
+            constructor() { this.reset(); }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * -canvas.height;
+                this.size = Math.random() * 10 + 5;
+                this.speedY = Math.random() * 3 + 2;
+                this.speedX = Math.random() * 2 - 1;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 10 - 5;
+                this.color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                this.shape = Math.random() > 0.5 ? 'rect' : 'circle';
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.y * 0.01) * 0.5;
+                this.rotation += this.rotationSpeed;
+                if (this.y > canvas.height + 20) this.reset();
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                if (this.shape === 'rect') {
+                    ctx.fillRect(-this.size / 2, -this.size / 4, this.size, this.size / 2);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function createConfetti(count = 150) {
+            for (let i = 0; i < count; i++) {
+                const piece = new ConfettiPiece();
+                piece.y = Math.random() * -500;
+                confettiPieces.push(piece);
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiPieces.forEach(piece => {
+                piece.update();
+                piece.draw();
+            });
+            animationId = requestAnimationFrame(animateConfetti);
+        }
+
+        function triggerConfetti() {
+            for (let i = 0; i < 100; i++) {
+                const piece = new ConfettiPiece();
+                piece.y = -20;
+                piece.x = Math.random() * canvas.width;
+                confettiPieces.push(piece);
+            }
+            if (confettiPieces.length > 400) confettiPieces = confettiPieces.slice(-400);
+        }
+
+        function openGift() {
+            const opening = document.getElementById('opening');
+            const mainContent = document.getElementById('mainContent');
+            
+            opening.style.animation = 'fadeOut 0.5s ease-out forwards';
+            
+            setTimeout(() => {
+                opening.classList.add('hidden');
+                mainContent.classList.add('visible');
+                createConfetti(150);
+                animateConfetti();
+                setTimeout(() => { confettiPieces = confettiPieces.slice(0, 50); }, 10000);
+            }, 500);
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `@keyframes fadeOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.2); } }`;
+        document.head.appendChild(style);
+
+        document.addEventListener('click', (e) => {
+            if (document.getElementById('mainContent').classList.contains('visible')) {
+                for (let i = 0; i < 5; i++) {
+                    const piece = new ConfettiPiece();
+                    piece.x = e.clientX + (Math.random() * 40 - 20);
+                    piece.y = e.clientY;
+                    piece.speedY = Math.random() * 2 + 1;
+                    confettiPieces.push(piece);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
